@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJ Leo Richardson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .hero-section {
+            background-image: url('dj2.jpg');
+            background-color: #000;
+            background-size: cover;
+            background-position: center;
+            height: 95vh;
+            position: relative;
+        }
+
+        /* Desktop styles */
+        @media (min-width: 768px) {
+            .hero-section {
+                background-attachment: fixed;
+            }
+        }
+
+        /* Mobile styles */
+        @media (max-width: 767px) {
+            .hero-section {
+                background-attachment: scroll;
+                background-position: top center;
+            }
+        }
+
+        .nav-gradient {
+            background: linear-gradient(
+                to right,
+                rgba(196, 192, 184, 0.8),
+                rgba(177, 174, 167, 0.8)
+            );
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .glass-overlay {
+            background: linear-gradient(
+                to right,
+                rgba(196, 192, 184, 0.8),
+                rgba(177, 174, 167, 0.8)
+            );
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        /* Custom audio player styling */
+        audio {
+            background-color: #2d3748;
+            border-radius: 0.5rem;
+            width: 100%;
+        }
+
+        audio::-webkit-media-controls-panel {
+            background-color: #2d3748;
+        }
+
+        audio::-webkit-media-controls-current-time-display,
+        audio::-webkit-media-controls-time-remaining-display {
+            color: white;
+        }
+
+        .mini-player {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            background: linear-gradient(
+                to right,
+                rgba(196, 192, 184, 0.95),
+                rgba(177, 174, 167, 0.95)
+            );
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            z-index: 50;
+            width: 300px;
+            transform: translateY(0);
+            transition: transform 0.3s ease;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .mini-player.hide {
+            transform: translateY(100%);
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(168, 85, 247, 0.7);
+            }
+            
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 10px rgba(168, 85, 247, 0);
+            }
+            
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(168, 85, 247, 0);
+            }
+        }
+
+        .pulse-button {
+            animation: pulse 2s infinite;
+            border-radius: 9999px;
+            display: inline-block;
+        }
+
+        .mixes-section {
+            background-image: url('festival.jpg');
+            background-color: #000;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .mixes-overlay {
+            background: rgba(0, 0, 0, 0.7);  /* Semi-transparent overlay */
+            width: 100%;
+            height: 100%;
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-decoration: underline;
+            text-decoration-color: #A855F7; /* Tailwind's purple-500 */
+            text-decoration-thickness: 2px;
+            text-underline-offset: 8px;
+        }
+    </style>
+</head>
+<body class="bg-black text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-gray-800">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="text-2xl font-bold text-white section-title">DJ LEO LAKER</div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-white hover:text-gray-200 transition section-title">Home</a>
+                    <a href="#about" class="text-white hover:text-gray-200 transition section-title">About</a>
+                    <a href="#Mixes" class="text-white hover:text-gray-200 transition section-title">Mixes</a>
+                    <a href="#contact" class="text-white hover:text-gray-200 transition section-title">Contact</a>
+                    <a href="#contact" class="bg-purple-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full pulse-button transition">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section flex items-center justify-center">
+       
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-black">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center section-title">About</h2>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img 
+                        src="djsolo.jpg" 
+                        alt="DJ Leo Laker performing" 
+                        class="rounded-lg shadow-xl w-full h-[200px] object-cover"
+                    >
+                </div>
+                <div class="max-w-xl text-gray-300">
+                    <p class="mb-6">
+                        With years of experience behind the decks, DJ Leo has become synonymous 
+                        with electrifying performances and unforgettable nights.
+                    </p>
+                    <p>
+                        From intimate nights to bigger events, Leo brings the same passion and 
+                        energy to every performance, reading the crowd and delivering exactly what the 
+                        dancefloor needs for the moment.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Upcoming Events 
+    <section id="events" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center">Upcoming Events</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+              
+                <div class="bg-black p-6 rounded-lg">
+                    <div class="text-blue-500 text-xl mb-2">DEC 24, 2024</div>
+                    <h3 class="text-2xl font-bold mb-2">Club Night</h3>
+                    <p class="text-gray-400 mb-4">London, UK</p>
+                    <button class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full transition">
+                        Get Tickets
+                    </button>
+                </div>
+                
+            </div>
+        </div>
+    </section>  -->
+
+    <!-- Music Section -->
+    <section id="Mixes" class="mixes-section">
+        <div class="mixes-overlay">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-bold mb-12 text-center section-title">Latest Mixes</h2>
+                <div class="rounded-lg p-6 backdrop-blur-sm">
+                    <!-- Main Player -->
+                    <div class="mb-8">
+                        <h3 id="currentTrack" class="text-xl font-bold mb-2 section-title">House Mix 2024</h3>
+                        <p id="currentDuration" class="text-gray-400 text-sm mb-4">Duration: 1:20:00</p>
+                        <audio id="mainPlayer" controls class="w-full mix-player" preload="metadata">
+                            <source src="oshouse.mp3" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    
+                    <!-- Playlist -->
+                    <div class="space-y-4">
+                        <h4 class="text-lg font-semibold mb-4 section-title">Playlist</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer" 
+                                 onclick="playTrack('oshouse.mp3', 'Throw back house mix 1', '1:20:00')">
+                                <div>
+                                    <p class="font-medium">House Mix 2024</p>
+                                    <p class="text-sm text-gray-400">Duration: 1:20:00</p>
+                                </div>
+                                <button class="text-purple-500 hover:text-purple-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
+                                 onclick="playTrack('oshouse1.mp3', 'Throw back house mix 2', '1:45:00')">
+                                <div>
+                                    <p class="font-medium">Throwback house mix 2</p>
+                                    <p class="text-sm text-gray-400">Duration: 1:45:00</p>
+                                </div>
+                                <button class="text-purple-500 hover:text-purple-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
+                                 onclick="playTrack('cherryjam.mp3', 'Cherry Jam Mix', '26:22')">
+                                <div>
+                                    <p class="font-medium">Cherry Jam Mix</p>
+                                    <p class="text-sm text-gray-400">Duration: 26:22</p>
+                                </div>
+                                <button class="text-purple-500 hover:text-purple-400">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl font-bold mb-12 text-center section-title">Get in Touch</h2>
+            <div class="max-w-xl mx-auto">
+                <form class="space-y-6">
+                    <div>
+                        <input type="text" placeholder="Name" 
+                               class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <input type="email" placeholder="Email" 
+                               class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500">
+                    </div>
+                    <div>
+                        <textarea placeholder="Message" rows="5" 
+                                  class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500"></textarea>
+                    </div>
+                    <button class="w-full bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-full transition">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-black">
+        <div class="container mx-auto px-6 text-center text-gray-400">
+            <p>&copy; 2025 DJ Leo Laker All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Updated mini player div -->
+    <div id="miniPlayer" class="mini-player">
+        <div class="mini-player-header">
+            <span id="nowPlaying" class="text-sm font-semibold text-black">Now Playing: </span>
+            <button onclick="toggleMiniPlayer()" class="text-black hover:text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </div>
+        <audio id="miniPlayerAudio" controls class="w-full" preload="metadata">
+            <source src="" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <script>
+        // Updated toggle function
+        function toggleMiniPlayer() {
+            const miniPlayer = document.getElementById('miniPlayer');
+            miniPlayer.classList.toggle('hide');
+        }
+
+        function playTrack(src, title, duration) {
+            // Update main player
+            const mainPlayer = document.getElementById('mainPlayer');
+            const currentTrack = document.getElementById('currentTrack');
+            const currentDuration = document.getElementById('currentDuration');
+            
+            mainPlayer.src = src;
+            currentTrack.textContent = title;
+            currentDuration.textContent = `Duration: ${duration}`;
+            
+            // Update mini player
+            const miniPlayerAudio = document.getElementById('miniPlayerAudio');
+            const nowPlaying = document.getElementById('nowPlaying');
+            const miniPlayer = document.getElementById('miniPlayer');
+            
+            miniPlayerAudio.src = src;
+            nowPlaying.textContent = 'Now Playing: ' + title;
+            miniPlayer.classList.remove('hide');
+            
+            // Play the track
+            mainPlayer.play();
+            miniPlayerAudio.play();
+        }
+
+        // Sync main player and mini player
+        document.getElementById('mainPlayer').addEventListener('play', function() {
+            document.getElementById('miniPlayerAudio').currentTime = this.currentTime;
+            document.getElementById('miniPlayerAudio').play();
+        });
+
+        document.getElementById('mainPlayer').addEventListener('pause', function() {
+            document.getElementById('miniPlayerAudio').pause();
+        });
+
+        document.getElementById('miniPlayerAudio').addEventListener('play', function() {
+            document.getElementById('mainPlayer').currentTime = this.currentTime;
+            document.getElementById('mainPlayer').play();
+        });
+
+        document.getElementById('miniPlayerAudio').addEventListener('pause', function() {
+            document.getElementById('mainPlayer').pause();
+        });
+    </script>
+</body>
+</html>
