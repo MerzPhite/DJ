@@ -7,26 +7,72 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .hero-section {
-            background-image: url('dj2.jpg');
             background-color: #000;
-            background-size: cover;
-            background-position: center;
             height: 95vh;
             position: relative;
+            overflow: hidden;
         }
 
-        /* Desktop styles */
-        @media (min-width: 768px) {
-            .hero-section {
-                background-attachment: fixed;
+        .hero-image {
+            position: absolute;
+            inset: -6%;
+            background-image: url('dj2-hero.jpg');
+            background-size: cover;
+            background-position: center;
+            animation: hero-drift 5s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Barely-there Ken Burns: a slow zoom and a tiny side drift */
+        @keyframes hero-drift {
+            0% {
+                transform: scale(1.02) translate3d(-0.8%, 0.3%, 0);
             }
+            40% {
+                transform: scale(1.055) translate3d(1%, -0.4%, 0);
+            }
+            70% {
+                transform: scale(1.035) translate3d(-0.4%, 0.2%, 0);
+            }
+            100% {
+                transform: scale(1.02) translate3d(-0.8%, 0.3%, 0);
+            }
+        }
+
+        /* Fade the photo into the black sections instead of cutting hard */
+        .hero-section::before,
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-section::before {
+            top: 0;
+            height: 10%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0));
+        }
+
+        .hero-section::after {
+            bottom: 0;
+            height: 14%;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), #000);
         }
 
         /* Mobile styles */
         @media (max-width: 767px) {
             .hero-section {
-                background-attachment: scroll;
-                background-position: top center;
+                height: 60vh;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hero-image {
+                animation: none;
+                inset: 0;
             }
         }
 
@@ -87,7 +133,116 @@
         }
 
         .mini-player.hide {
-            transform: translateY(100%);
+            transform: translateY(calc(100% + 40px));
+        }
+
+        @media (max-width: 767px) {
+            .mini-player {
+                left: 16px;
+                right: 16px;
+                bottom: 16px;
+                width: auto;
+            }
+
+            .mini-player.hide {
+                transform: translateY(calc(100% + 16px));
+            }
+        }
+
+        .mini-player-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .mini-player-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mini-seek {
+            flex: 1;
+            accent-color: #A855F7;
+            cursor: pointer;
+        }
+
+        .mini-time {
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+            color: #000;
+            flex-shrink: 0;
+        }
+
+        /* Landing player: sits on the hero photo just above the DJ's head */
+        .hero-player {
+            position: absolute;
+            top: 28%;
+            left: 50%;
+            z-index: 2;
+            width: min(360px, calc(100% - 2rem));
+            transform: translate(-50%, -50%);
+            background: linear-gradient(
+                135deg,
+                rgba(88, 28, 135, 0.92),
+                rgba(30, 27, 46, 0.94) 55%,
+                rgba(15, 23, 42, 0.95)
+            );
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            padding: 14px 16px;
+            border-radius: 14px;
+            box-shadow:
+                0 12px 32px rgba(0, 0, 0, 0.45),
+                0 0 0 1px rgba(168, 85, 247, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #fff;
+        }
+
+        .hero-player-label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #e9d5ff;
+            margin-bottom: 4px;
+        }
+
+        .hero-player-title {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hero-player .mini-seek {
+            accent-color: #c084fc;
+        }
+
+        .hero-player .mini-time {
+            color: #e9d5ff;
+        }
+
+        .hero-player button {
+            color: #f3e8ff;
+        }
+
+        .hero-player button:hover {
+            color: #fff;
+        }
+
+        @media (max-width: 767px) {
+            .hero-player {
+                top: 34%;
+                width: calc(100% - 2rem);
+            }
         }
 
         @keyframes pulse {
@@ -114,19 +269,60 @@
         }
 
         .mixes-section {
-            background-image: url('festival.jpg');
+            background-image: url('festival.JPG');
             background-color: #000;
             background-size: cover;
-            background-position: center;
+            background-position: center 75%;
             background-attachment: fixed;
             position: relative;
         }
 
+        /* iOS Safari mishandles fixed attachment, which distorts the image */
+        @media (max-width: 767px) {
+            .mixes-section {
+                background-attachment: scroll;
+            }
+        }
+
+        /* Solid black at the edges blends into the neighbouring sections, while the
+           middle stays light enough to show the crowd */
         .mixes-overlay {
-            background: rgba(0, 0, 0, 0.7);  /* Semi-transparent overlay */
+            background: linear-gradient(
+                to bottom,
+                #000 0%,
+                rgba(0, 0, 0, 0.35) 6%,
+                rgba(0, 0, 0, 0.2) 18%,
+                rgba(0, 0, 0, 0.2) 88%,
+                rgba(0, 0, 0, 0.4) 96%,
+                #000 100%
+            );
             width: 100%;
-            height: 100%;
-            padding: 5rem 0;
+            min-height: 90vh;
+            box-sizing: border-box;
+            padding: 4rem 0 10rem;
+        }
+
+        .mix-panel {
+            background: rgba(10, 10, 10, 0.66);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+        }
+
+        .playlist-panel {
+            overflow: hidden;
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.4s ease, opacity 0.3s ease;
+        }
+
+        .playlist-panel.open {
+            max-height: 600px;
+            opacity: 1;
+        }
+
+        /* Stop the fixed nav from covering headings when jumping to an anchor */
+        section[id] {
+            scroll-margin-top: 6.5rem;
         }
 
         .section-title {
@@ -148,7 +344,33 @@
                     <a href="#about" class="text-white hover:text-gray-200 transition section-title">About</a>
                     <a href="#Mixes" class="text-white hover:text-gray-200 transition section-title">Mixes</a>
                     <a href="#contact" class="text-white hover:text-gray-200 transition section-title">Contact</a>
-                    <a href="#contact" class="bg-purple-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full pulse-button transition">
+                    <a href="mailto:leolaker23@gmail.com?subject=Booking%20Request%20-%20DJ%20Leo%20Laker" class="bg-purple-500 hover:bg-blue-600 text-white px-6 py-2 rounded-full pulse-button transition">
+                        Book Now
+                    </a>
+                </div>
+                <button
+                    id="mobileMenuButton"
+                    type="button"
+                    class="md:hidden p-2 text-white hover:text-purple-400 transition"
+                    aria-label="Open navigation menu"
+                    aria-controls="mobileMenu"
+                    aria-expanded="false"
+                >
+                    <svg id="menuOpenIcon" xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg id="menuCloseIcon" xmlns="http://www.w3.org/2000/svg" class="hidden h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden pt-5 pb-2">
+                <div class="flex flex-col gap-4 border-t border-gray-600 pt-5">
+                    <a href="#home" class="mobile-menu-link text-white hover:text-purple-400 transition">Home</a>
+                    <a href="#about" class="mobile-menu-link text-white hover:text-purple-400 transition">About</a>
+                    <a href="#Mixes" class="mobile-menu-link text-white hover:text-purple-400 transition">Mixes</a>
+                    <a href="#contact" class="mobile-menu-link text-white hover:text-purple-400 transition">Contact</a>
+                    <a href="mailto:leolaker23@gmail.com?subject=Booking%20Request%20-%20DJ%20Leo%20Laker" class="mobile-menu-link bg-purple-500 hover:bg-blue-600 text-white px-6 py-3 rounded-full text-center transition">
                         Book Now
                     </a>
                 </div>
@@ -157,8 +379,20 @@
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero-section flex items-center justify-center">
-       
+    <section id="home" class="hero-section">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-player">
+            <span class="hero-player-label">DJ Leo Laker — latest mix</span>
+            <span id="heroNowPlaying" class="hero-player-title">Now Playing: GoodTime 26</span>
+            <div class="mini-player-controls">
+                <button id="heroPlayPause" onclick="toggleMiniPlayback()" class="flex-shrink-0" aria-label="Play">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+                <input id="heroSeek" type="range" min="0" max="100" step="0.1" value="0" class="mini-seek" aria-label="Seek">
+                <span id="heroTime" class="mini-time">0:00</span>
+            </div>
         </div>
     </section>
 
@@ -169,7 +403,7 @@
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <div class="relative">
                     <img 
-                        src="djsolo.jpg" 
+                        src="djsolo-about.jpg" 
                         alt="DJ Leo Laker performing" 
                         class="rounded-lg shadow-xl w-full h-[200px] object-cover"
                     >
@@ -212,59 +446,94 @@
     <section id="Mixes" class="mixes-section">
         <div class="mixes-overlay">
             <div class="container mx-auto px-6">
-                <h2 class="text-4xl font-bold mb-12 text-center section-title">Latest Mixes</h2>
-                <div class="rounded-lg p-6 backdrop-blur-sm">
+                <div class="mix-panel rounded-xl p-6 backdrop-blur-md max-w-3xl mx-auto">
                     <!-- Main Player -->
-                    <div class="mb-8">
-                        <h3 id="currentTrack" class="text-xl font-bold mb-2 section-title">House Mix 2024</h3>
-                        <p id="currentDuration" class="text-gray-400 text-sm mb-4">Duration: 1:20:00</p>
+                    <div class="mb-5">
+                        <div class="flex items-baseline justify-between gap-x-6 gap-y-1 flex-wrap mb-2">
+                            <h2 class="text-xl font-bold section-title">Latest Mixes</h2>
+                            <h3 id="currentTrack" class="text-xl font-bold section-title">GoodTime 26</h3>
+                            </div>
+                        <p id="currentDuration" class="text-gray-400 text-sm mb-4">Duration: --:--</p>
                         <audio id="mainPlayer" controls class="w-full mix-player" preload="metadata">
-                            <source src="oshouse.mp3" type="audio/mpeg">
+                            <source src="https://storage.googleapis.com/llmusic/01%20GoodTime26.wav" type="audio/wav">
                             Your browser does not support the audio element.
                         </audio>
                     </div>
                     
                     <!-- Playlist -->
-                    <div class="space-y-4">
-                        <h4 class="text-lg font-semibold mb-4 section-title">Playlist</h4>
-                        <div class="space-y-2">
-                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer" 
-                                 onclick="playTrack('oshouse.mp3', 'Throw back house mix 1', '1:20:00')">
-                                <div>
-                                    <p class="font-medium">House Mix 2024</p>
-                                    <p class="text-sm text-gray-400">Duration: 1:20:00</p>
+                    <div>
+                        <button
+                            id="playlistToggle"
+                            type="button"
+                            class="w-full flex items-center justify-between gap-4 px-4 py-3 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition"
+                            aria-expanded="false"
+                            aria-controls="playlistPanel"
+                        >
+                            <span class="text-left">
+                                <span class="block font-semibold">More mixes</span>
+                                <span class="block text-sm text-gray-400"><span id="playlistCount">4</span> mixes to listen to</span>
+                            </span>
+                            <svg id="playlistChevron" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-purple-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </button>
+                        <div id="playlistPanel" class="playlist-panel">
+                            <div class="space-y-2 pt-3">
+                                <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
+                                     data-track="01 GoodTime26.wav" data-title="GoodTime 26"
+                                     onclick="playTrack('01 GoodTime26.wav', 'GoodTime 26')">
+                                    <div>
+                                        <p class="font-medium">GoodTime 26</p>
+                                        <p class="text-sm text-gray-400" data-duration>Duration: --:--</p>
+                                    </div>
+                                    <button class="text-purple-500 hover:text-purple-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        </svg>
+                                    </button>
                                 </div>
-                                <button class="text-purple-500 hover:text-purple-400">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                                    </svg>
-                                </button>
-                            </div>
 
-                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
-                                 onclick="playTrack('oshouse1.mp3', 'Throw back house mix 2', '1:45:00')">
-                                <div>
-                                    <p class="font-medium">Throwback house mix 2</p>
-                                    <p class="text-sm text-gray-400">Duration: 1:45:00</p>
+                                <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
+                                     data-track="oshouse.mp3" data-title="House Mix 2024"
+                                     onclick="playTrack('oshouse.mp3', 'House Mix 2024')">
+                                    <div>
+                                        <p class="font-medium">House Mix 2024</p>
+                                        <p class="text-sm text-gray-400" data-duration>Duration: --:--</p>
+                                    </div>
+                                    <button class="text-purple-500 hover:text-purple-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        </svg>
+                                    </button>
                                 </div>
-                                <button class="text-purple-500 hover:text-purple-400">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                                    </svg>
-                                </button>
-                            </div>
 
-                            <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
-                                 onclick="playTrack('cherryjam.mp3', 'Cherry Jam Mix', '26:22')">
-                                <div>
-                                    <p class="font-medium">Cherry Jam Mix</p>
-                                    <p class="text-sm text-gray-400">Duration: 26:22</p>
+                                <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
+                                     data-track="oshouse1.mp3" data-title="Throwback house mix 2"
+                                     onclick="playTrack('oshouse1.mp3', 'Throwback house mix 2')">
+                                    <div>
+                                        <p class="font-medium">Throwback house mix 2</p>
+                                        <p class="text-sm text-gray-400" data-duration>Duration: --:--</p>
+                                    </div>
+                                    <button class="text-purple-500 hover:text-purple-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        </svg>
+                                    </button>
                                 </div>
-                                <button class="text-purple-500 hover:text-purple-400">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                                    </svg>
-                                </button>
+
+                                <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
+                                     data-track="cherryjam.mp3" data-title="Cherry Jam Mix"
+                                     onclick="playTrack('cherryjam.mp3', 'Cherry Jam Mix')">
+                                    <div>
+                                        <p class="font-medium">Cherry Jam Mix</p>
+                                        <p class="text-sm text-gray-400" data-duration>Duration: --:--</p>
+                                    </div>
+                                    <button class="text-purple-500 hover:text-purple-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -274,27 +543,14 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-20 bg-gray-900">
+    <section id="contact" class="pt-8 pb-20 bg-gradient-to-b from-black via-gray-900 to-black">
         <div class="container mx-auto px-6">
-            <h2 class="text-4xl font-bold mb-12 text-center section-title">Get in Touch</h2>
-            <div class="max-w-xl mx-auto">
-                <form class="space-y-6">
-                    <div>
-                        <input type="text" placeholder="Name" 
-                               class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500">
-                    </div>
-                    <div>
-                        <input type="email" placeholder="Email" 
-                               class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500">
-                    </div>
-                    <div>
-                        <textarea placeholder="Message" rows="5" 
-                                  class="w-full px-4 py-3 bg-black border border-gray-700 rounded-lg focus:outline-none focus:border-blue-500"></textarea>
-                    </div>
-                    <button class="w-full bg-blue-500 hover:bg-blue-600 text-white px-8 py-3 rounded-full transition">
-                        Send Message
-                    </button>
-                </form>
+            <h2 class="text-4xl font-bold mb-8 text-center section-title">Get in Touch</h2>
+            <div class="max-w-xl mx-auto text-center">
+                <a href="mailto:leolaker23@gmail.com?subject=Website%20Enquiry%20-%20DJ%20Leo%20Laker"
+                   class="inline-block bg-purple-500 hover:bg-blue-600 text-white px-10 py-3 rounded-full pulse-button transition">
+                    Contact Me
+                </a>
             </div>
         </div>
     </section>
@@ -307,69 +563,202 @@
     </footer>
 
     <!-- Updated mini player div -->
-    <div id="miniPlayer" class="mini-player">
+    <div id="miniPlayer" class="mini-player hide">
         <div class="mini-player-header">
-            <span id="nowPlaying" class="text-sm font-semibold text-black">Now Playing: </span>
-            <button onclick="toggleMiniPlayer()" class="text-black hover:text-gray-700">
+            <span id="nowPlaying" class="text-sm font-semibold text-black truncate">Now Playing: </span>
+            <button onclick="toggleMiniPlayer()" class="text-black hover:text-gray-700 flex-shrink-0">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                     <path fill-rule="evenodd" d="M14.707 12.707a1 1 0 01-1.414 0L10 9.414l-3.293 3.293a1 1 0 01-1.414-1.414l4-4a1 1 0 011.414 0l4 4a1 1 0 010 1.414z" clip-rule="evenodd" />
                 </svg>
             </button>
         </div>
-        <audio id="miniPlayerAudio" controls class="w-full" preload="metadata">
-            <source src="" type="audio/mpeg">
-        </audio>
+        <div class="mini-player-controls">
+            <button id="miniPlayPause" onclick="toggleMiniPlayback()" class="text-black hover:text-gray-700 flex-shrink-0" aria-label="Play">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+                </svg>
+            </button>
+            <input id="miniSeek" type="range" min="0" max="100" step="0.1" value="0" class="mini-seek" aria-label="Seek">
+            <span id="miniTime" class="mini-time">0:00</span>
+        </div>
     </div>
 
     <script>
-        // Updated toggle function
+        const MUSIC_BUCKET_URL = 'https://storage.googleapis.com/llmusic/';
+        const DEFAULT_TRACK = { src: '01 GoodTime26.wav', title: 'GoodTime 26' };
+
+        const mainPlayer = document.getElementById('mainPlayer');
+        const miniPlayer = document.getElementById('miniPlayer');
+        const miniPlayPause = document.getElementById('miniPlayPause');
+        const miniSeek = document.getElementById('miniSeek');
+        const miniTime = document.getElementById('miniTime');
+        const nowPlaying = document.getElementById('nowPlaying');
+        const heroPlayPause = document.getElementById('heroPlayPause');
+        const heroSeek = document.getElementById('heroSeek');
+        const heroTime = document.getElementById('heroTime');
+        const heroNowPlaying = document.getElementById('heroNowPlaying');
+        const mobileMenuButton = document.getElementById('mobileMenuButton');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuOpenIcon = document.getElementById('menuOpenIcon');
+        const menuCloseIcon = document.getElementById('menuCloseIcon');
+        const playlistToggle = document.getElementById('playlistToggle');
+        const playlistPanel = document.getElementById('playlistPanel');
+        const playlistChevron = document.getElementById('playlistChevron');
+
+        const PLAY_ICON = '<svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" /></svg>';
+        const PAUSE_ICON = '<svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M18 10A8 8 0 112 10a8 8 0 0116 0zM7 8a1 1 0 012 0v4a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v4a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" /></svg>';
+
+        function setPlayingUi(isPlaying) {
+            const icon = isPlaying ? PAUSE_ICON : PLAY_ICON;
+            const label = isPlaying ? 'Pause' : 'Play';
+            miniPlayPause.innerHTML = icon;
+            miniPlayPause.setAttribute('aria-label', label);
+            heroPlayPause.innerHTML = icon;
+            heroPlayPause.setAttribute('aria-label', label);
+        }
+
+        function setTrackTitle(title) {
+            nowPlaying.textContent = 'Now Playing: ' + title;
+            heroNowPlaying.textContent = 'Now Playing: ' + title;
+            document.getElementById('currentTrack').textContent = title;
+        }
+
+        function setSeekUi(percent, label) {
+            miniSeek.value = percent;
+            heroSeek.value = percent;
+            miniTime.textContent = label;
+            heroTime.textContent = label;
+        }
+
         function toggleMiniPlayer() {
-            const miniPlayer = document.getElementById('miniPlayer');
             miniPlayer.classList.toggle('hide');
         }
 
-        function playTrack(src, title, duration) {
-            // Update main player
-            const mainPlayer = document.getElementById('mainPlayer');
-            const currentTrack = document.getElementById('currentTrack');
-            const currentDuration = document.getElementById('currentDuration');
-            
-            mainPlayer.src = src;
-            currentTrack.textContent = title;
-            currentDuration.textContent = `Duration: ${duration}`;
-            
-            // Update mini player
-            const miniPlayerAudio = document.getElementById('miniPlayerAudio');
-            const nowPlaying = document.getElementById('nowPlaying');
-            const miniPlayer = document.getElementById('miniPlayer');
-            
-            miniPlayerAudio.src = src;
-            nowPlaying.textContent = 'Now Playing: ' + title;
-            miniPlayer.classList.remove('hide');
-            
-            // Play the track
-            mainPlayer.play();
-            miniPlayerAudio.play();
+        function setMobileMenu(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            menuOpenIcon.classList.toggle('hidden', open);
+            menuCloseIcon.classList.toggle('hidden', !open);
+            mobileMenuButton.setAttribute('aria-expanded', String(open));
+            mobileMenuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
         }
 
-        // Sync main player and mini player
-        document.getElementById('mainPlayer').addEventListener('play', function() {
-            document.getElementById('miniPlayerAudio').currentTime = this.currentTime;
-            document.getElementById('miniPlayerAudio').play();
+        mobileMenuButton.addEventListener('click', function() {
+            setMobileMenu(mobileMenu.classList.contains('hidden'));
         });
 
-        document.getElementById('mainPlayer').addEventListener('pause', function() {
-            document.getElementById('miniPlayerAudio').pause();
+        document.querySelectorAll('.mobile-menu-link').forEach(function(link) {
+            link.addEventListener('click', function() {
+                setMobileMenu(false);
+            });
         });
 
-        document.getElementById('miniPlayerAudio').addEventListener('play', function() {
-            document.getElementById('mainPlayer').currentTime = this.currentTime;
-            document.getElementById('mainPlayer').play();
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                setMobileMenu(false);
+                mobileMenuButton.focus();
+            }
         });
 
-        document.getElementById('miniPlayerAudio').addEventListener('pause', function() {
-            document.getElementById('mainPlayer').pause();
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 768) {
+                setMobileMenu(false);
+            }
         });
+
+        function setPlaylistOpen(open) {
+            playlistPanel.classList.toggle('open', open);
+            playlistChevron.classList.toggle('rotate-180', open);
+            playlistToggle.setAttribute('aria-expanded', String(open));
+        }
+
+        playlistToggle.addEventListener('click', function() {
+            setPlaylistOpen(!playlistPanel.classList.contains('open'));
+        });
+
+        function toggleMiniPlayback() {
+            if (mainPlayer.paused) {
+                mainPlayer.play();
+            } else {
+                mainPlayer.pause();
+            }
+        }
+
+        function formatTime(seconds) {
+            if (!isFinite(seconds)) return '0:00';
+            const hrs = Math.floor(seconds / 3600);
+            const mins = Math.floor((seconds % 3600) / 60);
+            const secs = Math.floor(seconds % 60);
+            const paddedSecs = String(secs).padStart(2, '0');
+            return hrs > 0
+                ? `${hrs}:${String(mins).padStart(2, '0')}:${paddedSecs}`
+                : `${mins}:${paddedSecs}`;
+        }
+
+        function trackUrl(src) {
+            return MUSIC_BUCKET_URL + encodeURIComponent(src);
+        }
+
+        function playTrack(src, title) {
+            mainPlayer.src = trackUrl(src);
+            setTrackTitle(title);
+            document.getElementById('currentDuration').textContent = 'Duration: --:--';
+
+            setSeekUi(0, '0:00');
+
+            miniPlayer.classList.remove('hide');
+            mainPlayer.play();
+
+            // Collapse the list again so the festival photo stays the focus
+            setPlaylistOpen(false);
+        }
+
+        // Durations come from the files themselves so the labels can't drift out of date
+        function readDurations() {
+            document.querySelectorAll('[data-track]').forEach(function(row) {
+                const probe = new Audio();
+                probe.preload = 'metadata';
+                probe.addEventListener('loadedmetadata', function() {
+                    row.querySelector('[data-duration]').textContent = 'Duration: ' + formatTime(probe.duration);
+                });
+                probe.src = trackUrl(row.dataset.track);
+            });
+        }
+
+        mainPlayer.addEventListener('play', function() {
+            setPlayingUi(true);
+            miniPlayer.classList.remove('hide');
+        });
+
+        mainPlayer.addEventListener('pause', function() {
+            setPlayingUi(false);
+        });
+
+        mainPlayer.addEventListener('loadedmetadata', function() {
+            document.getElementById('currentDuration').textContent = 'Duration: ' + formatTime(mainPlayer.duration);
+        });
+
+        mainPlayer.addEventListener('timeupdate', function() {
+            const percent = mainPlayer.duration
+                ? (mainPlayer.currentTime / mainPlayer.duration) * 100
+                : 0;
+            const label = formatTime(mainPlayer.currentTime) + ' / ' + formatTime(mainPlayer.duration);
+            setSeekUi(percent, label);
+        });
+
+        function bindSeek(input) {
+            input.addEventListener('input', function() {
+                if (mainPlayer.duration) {
+                    mainPlayer.currentTime = (input.value / 100) * mainPlayer.duration;
+                }
+            });
+        }
+
+        bindSeek(miniSeek);
+        bindSeek(heroSeek);
+
+        setTrackTitle(DEFAULT_TRACK.title);
+        document.getElementById('playlistCount').textContent = document.querySelectorAll('[data-track]').length;
+        readDurations();
     </script>
 </body>
 </html>
