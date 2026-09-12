@@ -383,7 +383,7 @@
         <div class="hero-image" aria-hidden="true"></div>
         <div class="hero-player">
             <span class="hero-player-label">DJ Leo Laker — latest mix</span>
-            <span id="heroNowPlaying" class="hero-player-title">Now Playing: GoodTime 26</span>
+            <span id="heroNowPlaying" class="hero-player-title">Now Playing: LD DEMO</span>
             <div class="mini-player-controls">
                 <button id="heroPlayPause" onclick="toggleMiniPlayback()" class="flex-shrink-0" aria-label="Play">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-7 w-7" viewBox="0 0 20 20" fill="currentColor">
@@ -451,11 +451,11 @@
                     <div class="mb-5">
                         <div class="flex items-baseline justify-between gap-x-6 gap-y-1 flex-wrap mb-2">
                             <h2 class="text-xl font-bold section-title">Latest Mixes</h2>
-                            <h3 id="currentTrack" class="text-xl font-bold section-title">GoodTime 26</h3>
+                            <h3 id="currentTrack" class="text-xl font-bold section-title">LD DEMO</h3>
                             </div>
                         <p id="currentDuration" class="text-gray-400 text-sm mb-4">Duration: --:--</p>
                         <audio id="mainPlayer" controls class="w-full mix-player" preload="metadata">
-                            <source src="https://storage.googleapis.com/llmusic/01%20GoodTime26.wav" type="audio/wav">
+                            <source src="https://storage.googleapis.com/llmusic/01%20LD%20DEMO.mp3" type="audio/mpeg">
                             Your browser does not support the audio element.
                         </audio>
                     </div>
@@ -471,7 +471,7 @@
                         >
                             <span class="text-left">
                                 <span class="block font-semibold">More mixes</span>
-                                <span class="block text-sm text-gray-400"><span id="playlistCount">4</span> mixes to listen to</span>
+                                <span class="block text-sm text-gray-400"><span id="playlistCount">5</span> mixes to listen to</span>
                             </span>
                             <svg id="playlistChevron" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 flex-shrink-0 text-purple-400 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
@@ -479,6 +479,20 @@
                         </button>
                         <div id="playlistPanel" class="playlist-panel">
                             <div class="space-y-2 pt-3">
+                                <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
+                                     data-track="01 LD DEMO.mp3" data-title="LD DEMO"
+                                     onclick="playTrack('01 LD DEMO.mp3', 'LD DEMO')">
+                                    <div>
+                                        <p class="font-medium">LD DEMO</p>
+                                        <p class="text-sm text-gray-400" data-duration>Duration: --:--</p>
+                                    </div>
+                                    <button class="text-purple-500 hover:text-purple-400">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                                        </svg>
+                                    </button>
+                                </div>
+
                                 <div class="flex items-center justify-between p-3 bg-gray-700 rounded-lg hover:bg-gray-600 cursor-pointer"
                                      data-track="01 GoodTime26.wav" data-title="GoodTime 26"
                                      onclick="playTrack('01 GoodTime26.wav', 'GoodTime 26')">
@@ -585,7 +599,7 @@
 
     <script>
         const MUSIC_BUCKET_URL = 'https://storage.googleapis.com/llmusic/';
-        const DEFAULT_TRACK = { src: '01 GoodTime26.wav', title: 'GoodTime 26' };
+        const DEFAULT_TRACK = { src: '01 LD DEMO.mp3', title: 'LD DEMO' };
 
         const mainPlayer = document.getElementById('mainPlayer');
         const miniPlayer = document.getElementById('miniPlayer');
